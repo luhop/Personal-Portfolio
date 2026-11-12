@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -11,39 +11,24 @@ interface WorkProps {
   onProjectSelect: (id: string) => void;
 }
 
-/**
- * Projekte als Tabelle wie ein Changelog. Auf Desktop folgt dem Zeiger
- * eine Vorschau des Titelbilds; auf Mobil steht das Bild direkt in der Zeile.
- */
-export function Work({ onProjectSelect }: WorkProps) {
+interface RowProps {
+  p: Project;
+  onSelect: (id: string) => void;
+  onHover: (p: Project | null) => void;
+}
+
+// Außerhalb von Work definiert: sonst baut jeder Hover-State die Zeile neu
+// auf und ein Klick zwischen mousedown und mouseup geht verloren.
+const Row = memo(function Row({ p, onSelect, onHover }: RowProps) {
   const { tr } = useLanguage();
-  const previewRef = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState<Project | null>(null);
-
-  useEffect(() => {
-    const el = previewRef.current;
-    if (!el || window.matchMedia('(pointer: coarse)').matches) return;
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.55, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.55, ease: 'power3.out' });
-    const onMove = (e: MouseEvent) => {
-      xTo(e.clientX + 28);
-      yTo(e.clientY - 120);
-    };
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
-  }, []);
-
-  const current = projects.filter((p) => p.group === 'current');
-  const earlier = projects.filter((p) => p.group === 'earlier');
-
-  const Row = ({ p }: { p: Project }) => (
+  return (
     <li className="border-b border-border">
       <button
-        onClick={() => onProjectSelect(p.id)}
-        onMouseEnter={() => setHovered(p)}
-        onMouseLeave={() => setHovered(null)}
-        onFocus={() => setHovered(p)}
-        onBlur={() => setHovered(null)}
+        onClick={() => onSelect(p.id)}
+        onMouseEnter={() => onHover(p)}
+        onMouseLeave={() => onHover(null)}
+        onFocus={() => onHover(p)}
+        onBlur={() => onHover(null)}
         data-cursor="view"
         className="group grid w-full grid-cols-1 gap-4 py-6 text-left transition-colors md:grid-cols-[5.5rem_1fr_11rem_2.5rem] md:items-center md:gap-6 md:py-7"
       >
@@ -67,8 +52,11 @@ export function Work({ onProjectSelect }: WorkProps) {
       </button>
     </li>
   );
+});
 
-  const Head = () => (
+function Head() {
+  const { tr } = useLanguage();
+  return (
     <div className="label hidden grid-cols-[5.5rem_1fr_11rem_2.5rem] gap-6 border-b border-border pb-3 text-muted-foreground md:grid">
       <span>{tr(work.colYear)}</span>
       <span>{tr(work.colName)}</span>
@@ -76,6 +64,36 @@ export function Work({ onProjectSelect }: WorkProps) {
       <span />
     </div>
   );
+}
+
+/**
+ * Projekte als Tabelle wie ein Changelog. Auf Desktop folgt dem Zeiger
+ * eine Vorschau des Titelbilds; auf Mobil steht das Bild direkt in der Zeile.
+ */
+export function Work({ onProjectSelect }: WorkProps) {
+  const { tr } = useLanguage();
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState<Project | null>(null);
+
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el || window.matchMedia('(pointer: coarse)').matches) return;
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.55, ease: 'power3.out' });
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.55, ease: 'power3.out' });
+    // Die Vorschau sitzt in der freien Fläche rechts, damit sie den Titel
+    // nicht verdeckt, und folgt dem Zeiger nur in der Höhe und ein wenig seitlich.
+    const onMove = (e: MouseEvent) => {
+      const w = el.offsetWidth || 368;
+      const base = window.innerWidth - w - Math.max(150, window.innerWidth * 0.11);
+      xTo(base + (e.clientX - window.innerWidth / 2) * 0.06);
+      yTo(e.clientY - (el.offsetHeight || 230) / 2);
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => window.removeEventListener('mousemove', onMove);
+  }, []);
+
+  const current = projects.filter((p) => p.group === 'current');
+  const earlier = projects.filter((p) => p.group === 'earlier');
 
   return (
     <section id="work" className="wrap scroll-mt-20 py-24 md:py-36">
@@ -89,7 +107,7 @@ export function Work({ onProjectSelect }: WorkProps) {
         <Head />
         <ul>
           {current.map((p) => (
-            <Row key={p.id} p={p} />
+            <Row key={p.id} p={p} onSelect={onProjectSelect} onHover={setHovered} />
           ))}
         </ul>
       </div>
@@ -99,7 +117,7 @@ export function Work({ onProjectSelect }: WorkProps) {
         <Head />
         <ul>
           {earlier.map((p) => (
-            <Row key={p.id} p={p} />
+            <Row key={p.id} p={p} onSelect={onProjectSelect} onHover={setHovered} />
           ))}
         </ul>
       </div>
@@ -117,11 +135,7 @@ export function Work({ onProjectSelect }: WorkProps) {
       </div>
 
       {/* Zeiger-Vorschau (nur Desktop) */}
-      <div
-        ref={previewRef}
-        className="pointer-events-none fixed top-0 left-0 z-40 hidden w-[23rem] md:block"
-        aria-hidden="true"
-      >
+      <div ref={previewRef} className="pointer-events-none fixed top-0 left-0 z-40 hidden w-[23rem] md:block" aria-hidden="true">
         <div
           className={`overflow-hidden rounded-2xl border border-border shadow-[0_30px_60px_-24px_rgba(20,20,70,0.45)] transition-[opacity,transform] duration-300 ${
             hovered ? 'scale-100 opacity-100' : 'scale-90 opacity-0'

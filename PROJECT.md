@@ -1,134 +1,50 @@
 # Portfolio – Projektdokumentation
 
-## Scope
-
-Persönliches Portfolio von Lukas. Ursprünglich in **Figma Make** erstellt und gehostet, jetzt selbst gemanaged und gehostet. Zeigt UX/Product-Design-Projekte mit Kontext, Metriken und Prozess-Timeline.
-
----
+Persönliches Portfolio von Lukas Hoppenberg. Positionierung: Sales Operations und Internal Tooling bei Rehasense, mit Design-Hintergrund. Hintergrund zu allen inhaltlichen und gestalterischen Entscheidungen: [docs/BRIEF.md](docs/BRIEF.md).
 
 ## Tech-Stack
 
 | Schicht | Technologie |
 |---|---|
 | Framework | React 18 + TypeScript |
-| Build-Tool | Vite 6 |
-| Styling | Tailwind CSS |
-| UI-Komponenten | shadcn/ui (Radix UI Primitives) |
-| Animationen | Framer Motion / Motion |
-| Theming | next-themes |
-| i18n | Custom Context (EN/DE) |
-| Linting / Types | `@types/node`, TypeScript via Vite |
+| Build | Vite 6 (Ausgabe nach `build/`, `base: './'`) |
+| Styling | Tailwind CSS v4 über `@tailwindcss/vite`, Tokens in `src/styles/globals.css` |
+| Motion | GSAP (ScrollTrigger) + Lenis Smooth Scroll |
+| Schrift | Space Grotesk (Display), Inter (Text), JetBrains Mono (Labels) |
+| i18n | Eigener Context, Texte als `{ de, en }` direkt in den Daten |
+| Routing | Hash-basiert (`#resume`, `#project/<id>`) |
+| Deploy | GitHub Actions → GitHub Pages bei Push auf `main` |
 
----
-
-## Projektstruktur
+## Struktur
 
 ```
-Portfolio/
-├── index.html               # Einstiegspunkt (SPA-Shell)
-├── vite.config.ts           # Vite-Konfiguration inkl. Figma-Asset-Aliases
-├── package.json
-└── src/
-    ├── main.tsx             # React-Root-Mount
-    ├── App.tsx              # Routing-Logik (Hash-Router)
-    ├── index.css            # Tailwind-Direktiven + globale Styles
-    ├── assets/              # Figma-exportierte PNGs (Hash-Dateinamen)
-    ├── components/
-    │   ├── Header.tsx       # Navigation + Theme/Language-Toggle
-    │   ├── Footer.tsx
-    │   ├── HomePage.tsx     # Projektübersicht / Landing
-    │   ├── ResumePage.tsx   # Lebenslauf-Ansicht
-    │   ├── AboutPage.tsx    # Über mich
-    │   ├── ProjectPage.tsx  # Einzelne Projektansicht
-    │   ├── ProjectCard.tsx  # Karte für Projektliste
-    │   ├── ProjectMetrics.tsx
-    │   ├── ProjectTimeline.tsx
-    │   ├── ThemeProvider.tsx
-    │   ├── figma/
-    │   │   └── ImageWithFallback.tsx  # Bild-Komponente mit Fallback
-    │   └── ui/              # shadcn/ui Komponenten (Button, Card, etc.)
-    ├── contexts/
-    │   └── LanguageContext.tsx  # EN/DE-Sprachumschaltung + localStorage
-    ├── data/
-    │   ├── projectsData.ts  # Projektinhalte (bilinguale Felder)
-    │   ├── projects.ts      # Projekt-Typdefinitionen / Hilfsdaten
-    │   └── translations.ts  # UI-Strings EN/DE
-    ├── imports/             # Asset-Imports (Thumbnails)
-    └── styles/              # Zusätzliche CSS-Dateien
+src/
+├── App.tsx                    Routing, Seitenwechsel, Sektions-Navigation
+├── data/
+│   ├── projects.ts            Alle Projekte (zweisprachig, nur belegte Fakten)
+│   └── site.ts                Texte der Seite, Skills, Lebenslauf
+├── components/
+│   ├── Header.tsx             Navigation, DE/EN, Theme, mobiles Menü
+│   ├── SiteFooter.tsx         Kontakt-Abschluss (blaue Fläche)
+│   ├── ProjectPage.tsx        Projekt-Detailseite
+│   ├── ResumePage.tsx         Lebenslauf + PDF über @media print
+│   ├── home/                  Abschnitte der Startseite
+│   ├── visuals/ProjectVisual  Projekt-Titelbilder als UI-Mockups
+│   └── fx/                    DotTopo, Cursor, Magnetic, SplitWords, FadeIn
+└── styles/globals.css         Tokens, Print-Styles
+linkedin/                      LinkedIn-Banner, Texte, Skill-Liste
+docs/BRIEF.md                  Interview-Ergebnis und Seitenkonzept
 ```
 
----
+## Inhalte pflegen
 
-## Routing
+- **Projekt hinzufügen:** Eintrag in `src/data/projects.ts`, Titelbild in `ProjectVisual.tsx` (Mockup) oder als WebP in `src/assets/`.
+- **Lebenslauf / Skills:** `src/data/site.ts` (`cv`, `skills`). Die Druckansicht übernimmt alles automatisch.
+- **Kennzahlen:** Nur echte Zahlen in `facts`. Ohne Zahl bleibt das Feld leer, die Seite blendet den Block dann aus.
 
-Kein React Router. Routing über `window.location.hash` + `History API` in [App.tsx](src/App.tsx).
-
-| Route | Komponente |
-|---|---|
-| `#home` | `HomePage` |
-| `#resume` | `ResumePage` |
-| `#about` | `AboutPage` |
-| `#project/:id` | `ProjectPage` |
-
-Browser-Back/Forward wird über den `popstate`-Event unterstützt.
-
----
-
-## Datenmodell
-
-Projekte sind statische TypeScript-Objekte in [src/data/projectsData.ts](src/data/projectsData.ts).
-
-```ts
-interface Project {
-  id: string;
-  title: { en: string; de: string };
-  context: { en: string; de: string };
-  goal: { en: string; de: string };
-  description: { en: string; de: string };
-  imageUrl: string | (() => JSX.Element);
-  imageAlt: { en: string; de: string };
-  metrics: Array<{ label, value, description }>;
-  timeline: Array<{ id, title, description, challenge, imageUrl, imageAlt, date }>;
-}
-```
-
-**Aktuelle Projekte:**
-- `bewerbung2go-mobile-app` – Mobile App für schnelle Bewerbungen
-- `mobile-job-search-app` – Neuentwicklung nativer iOS/Android-Apps
-- `analytics-dashboard` – HR-Analytics-Dashboard
-- `design-system-components` – Design System & Komponentenbibliothek
-
----
-
-## Internationalisierung
-
-Sprache (EN/DE) wird im `LanguageContext` verwaltet, in `localStorage` persistiert. Alle Texte in Daten und UI-Strings sind bilateral definiert. Hook: `useLanguage()` → `{ language, setLanguage, t(key) }`.
-
----
-
-## Figma-Make-Erbe
-
-Das Projekt wurde aus Figma Make exportiert. Dabei entstanden:
-- Bild-Aliases in [vite.config.ts](vite.config.ts): `figma:asset/<hash>.png` → `src/assets/<hash>.png`
-- Hash-benannte Asset-Dateien in `src/assets/`
-- `src/components/figma/ImageWithFallback.tsx`
-
-Diese Aliases können schrittweise durch normale Imports ersetzt werden.
-
----
-
-## Entwicklung
+## Befehle
 
 ```bash
-npm install      # Abhängigkeiten installieren
-npm run dev      # Dev-Server auf http://localhost:3000 (HMR aktiv)
-npm run build    # Produktions-Build → build/
+npm run dev     # http://localhost:3000
+npm run build   # Ausgabe in build/
 ```
-
----
-
-## Bekannte Abhängigkeiten / Hinweise
-
-- `vite` ist nur als devDependency gelistet, `tailwindcss` fehlt explizit (wird vermutlich über Vite-Plugin oder CSS-Import eingebunden – prüfen)
-- Moderate npm-Vulnerability vorhanden (`npm audit` für Details)
-- Keine TypeScript-Config (`tsconfig.json`) im Root sichtbar – Vite übernimmt die TS-Verarbeitung via `@vitejs/plugin-react-swc`
