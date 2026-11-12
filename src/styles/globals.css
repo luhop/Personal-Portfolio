@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -6,87 +5,62 @@
 :root {
   --font-size: 16px;
 
-  /* Light & Editorial — warm paper white, near-black ink, electric blue */
-  --background: oklch(0.985 0.002 95);
-  --foreground: oklch(0.19 0.01 270);
+  /* Off-White-Papier, fast schwarze Tinte, Electric Blue */
+  --background: oklch(0.975 0.004 95);
+  --foreground: oklch(0.19 0.012 270);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.01 270);
+  --card-foreground: oklch(0.19 0.012 270);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.01 270);
-  --primary: oklch(0.47 0.29 264);
+  --popover-foreground: oklch(0.19 0.012 270);
+  --primary: oklch(0.47 0.29 266);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.005 95);
-  --secondary-foreground: oklch(0.19 0.01 270);
-  --muted: oklch(0.945 0.004 95);
-  --muted-foreground: oklch(0.5 0.01 270);
-  --accent: oklch(0.94 0.004 95);
-  --accent-foreground: oklch(0.19 0.01 270);
+  --secondary: oklch(0.945 0.005 95);
+  --secondary-foreground: oklch(0.19 0.012 270);
+  --muted: oklch(0.94 0.005 95);
+  --muted-foreground: oklch(0.47 0.012 270);
+  --accent: oklch(0.93 0.005 95);
+  --accent-foreground: oklch(0.19 0.012 270);
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
-  --border: oklch(0.19 0.01 270 / 12%);
+  --border: oklch(0.19 0.012 270 / 13%);
   --input: transparent;
-  --input-background: oklch(0.955 0.004 95);
-  --switch-background: #cbced4;
+  --ring: oklch(0.47 0.29 266);
+  --radius: 0.625rem;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: oklch(0.47 0.29 264);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.47 0.29 264);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Die blaue Fläche (Hero, Kontakt) bleibt in beiden Themes blau */
+  --panel: oklch(0.47 0.29 266);
+  --panel-ink: oklch(0.99 0 0);
 }
 
 .dark {
-  /* Inverted editorial — warm near-black, cream ink, brighter electric blue */
-  --background: oklch(0.17 0.008 270);
-  --foreground: oklch(0.95 0.004 95);
-  --card: oklch(0.21 0.008 270);
-  --card-foreground: oklch(0.95 0.004 95);
-  --popover: oklch(0.21 0.008 270);
-  --popover-foreground: oklch(0.95 0.004 95);
-  --primary: oklch(0.6 0.25 264);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.25 0.008 270);
-  --secondary-foreground: oklch(0.95 0.004 95);
-  --muted: oklch(0.25 0.008 270);
-  --muted-foreground: oklch(0.65 0.01 270);
-  --accent: oklch(0.25 0.008 270);
-  --accent-foreground: oklch(0.95 0.004 95);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.95 0.004 95 / 14%);
-  --input: oklch(0.25 0.008 270);
-  --ring: oklch(0.6 0.25 264);
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.6 0.25 264);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --background: oklch(0.165 0.01 270);
+  --foreground: oklch(0.95 0.005 95);
+  --card: oklch(0.21 0.01 270);
+  --card-foreground: oklch(0.95 0.005 95);
+  --popover: oklch(0.21 0.01 270);
+  --popover-foreground: oklch(0.95 0.005 95);
+  --primary: oklch(0.66 0.2 266);
+  --primary-foreground: oklch(0.14 0.02 270);
+  --secondary: oklch(0.24 0.01 270);
+  --secondary-foreground: oklch(0.95 0.005 95);
+  --muted: oklch(0.235 0.01 270);
+  --muted-foreground: oklch(0.7 0.012 270);
+  --accent: oklch(0.26 0.01 270);
+  --accent-foreground: oklch(0.95 0.005 95);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.95 0.005 95 / 14%);
+  --input: oklch(0.25 0.01 270);
+  --ring: oklch(0.66 0.2 266);
+  --panel: oklch(0.42 0.27 266);
 }
 
 @theme inline {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -105,26 +79,13 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-input-background: var(--input-background);
-  --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
+  --color-panel: var(--panel);
+  --color-panel-ink: var(--panel-ink);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {
@@ -132,23 +93,66 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    font-size: var(--font-size);
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
   }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
-html {
-  font-size: var(--font-size);
+/* ── Typo-Helfer ── */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
-/* ── Minimal scrollbar — barely visible, appears on hover ── */
+/* Mono-Label in Versalien, wie auf einem Datenblatt */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+}
+
+/* Feines Punktraster für Mockup-Hintergründe */
+.dot-grid {
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 16%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* ── Minimale Scrollbar: kaum sichtbar, erscheint bei Hover ── */
 html {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
@@ -156,7 +160,6 @@ html {
 html:hover {
   scrollbar-color: color-mix(in oklch, var(--muted-foreground) 35%, transparent) transparent;
 }
-
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -167,7 +170,6 @@ html:hover {
 ::-webkit-scrollbar-thumb {
   background: transparent;
   border-radius: 9999px;
-  transition: background-color 0.3s ease;
 }
 html:hover ::-webkit-scrollbar-thumb {
   background: color-mix(in oklch, var(--muted-foreground) 30%, transparent);
@@ -176,7 +178,7 @@ html:hover ::-webkit-scrollbar-thumb {
   background: color-mix(in oklch, var(--muted-foreground) 60%, transparent);
 }
 
-/* ── Lenis smooth scroll ── */
+/* ── Lenis ── */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -191,16 +193,15 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ── Custom cursor (small digital arrow) ── */
+/* ── Custom Cursor (kleiner digitaler Pfeil) ── */
 @media (pointer: fine) {
   .custom-cursor-active,
   .custom-cursor-active a,
   .custom-cursor-active button,
-  .custom-cursor-active [role="button"] {
+  .custom-cursor-active [role='button'] {
     cursor: none !important;
   }
 }
-
 .custom-cursor {
   position: fixed;
   top: 0;
@@ -209,7 +210,6 @@ html.lenis body {
   pointer-events: none;
   will-change: transform;
 }
-
 .custom-cursor__arrow {
   position: absolute;
   top: 0;
@@ -217,50 +217,42 @@ html.lenis body {
   color: var(--foreground);
   transition: transform 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.2s ease;
 }
-
-.custom-cursor[data-variant="view"] .custom-cursor__arrow {
+.custom-cursor[data-variant='view'] .custom-cursor__arrow {
   transform: scale(0.85);
-  color: var(--primary);
 }
-
 .custom-cursor__label {
   position: absolute;
   left: 17px;
   top: 14px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  padding: 2px 7px;
+  border-radius: 4px;
   white-space: nowrap;
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
-
-.custom-cursor[data-variant="view"] .custom-cursor__label {
+.custom-cursor[data-variant='view'] .custom-cursor__label {
   opacity: 1;
   transform: translateX(0);
 }
-
 @media (pointer: coarse) {
   .custom-cursor {
     display: none;
   }
 }
 
-/* ── Editorial type helpers ── */
-.font-display {
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-/* Word-reveal mask */
+/* ── Wort-Reveal ── */
 .reveal-word {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 .reveal-word > span {
   display: inline-block;
@@ -268,54 +260,102 @@ html.lenis body {
   will-change: transform;
 }
 
-/* Marquee for footer */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* ── Höhepunkt „Excel wird App" ── */
+.xl-cell .xl-clean {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: 0.6em;
+  opacity: 0;
 }
-.animate-marquee {
-  animation: marquee 30s linear infinite;
+.xl-step {
+  opacity: 0.32;
+  transition: opacity 0.35s ease;
+}
+.xl-step[data-active='true'] {
+  opacity: 1;
+}
+/* Mobil liegen die Schritte übereinander: nur der aktive ist sichtbar */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .xl-step {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .xl-step[data-active='true'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+.xl-step .xl-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.xl-step[data-active='true'] .xl-bar {
+  transform: scaleX(1);
 }
 
-/* Hide scrollbars for timeline */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* Ticker im Skills-Bereich */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+.animate-ticker {
+  animation: ticker 42s linear infinite;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal-word > span {
     transform: none !important;
   }
-  .animate-marquee {
+  .animate-ticker {
     animation: none;
+  }
+  .xl-step {
+    opacity: 1;
+  }
+  .xl-step .xl-bar {
+    transform: scaleX(1);
   }
 }
 
 /* ───────────────────────────────────────────────
-   PRINT — Resume PDF: plain sans, white bg, ≤2 pages
+   PRINT: Lebenslauf als PDF. Schlichte Sans, weiß, max. 2 Seiten
    ─────────────────────────────────────────────── */
 @media print {
   @page {
     size: A4;
-    margin: 11mm 12mm;
+    margin: 12mm 13mm;
+  }
+
+  /* Druck immer hell, auch wenn die Seite im Dark Mode ist */
+  :root,
+  .dark {
+    --background: #fff;
+    --foreground: #111;
+    --card: #fff;
+    --muted: #f2f2f2;
+    --muted-foreground: #555;
+    --border: #cfcfcf;
+    --primary: #111;
+    --primary-foreground: #fff;
   }
 
   html,
   body {
-    background: #ffffff !important;
+    background: #fff !important;
   }
 
-  /* Hide everything that isn't the resume */
   header,
+  footer,
   .custom-cursor,
-  [data-site-footer],
-  [data-mobile-footer],
-  #pdf-download-section {
+  [data-print-hide] {
     display: none !important;
   }
 
@@ -328,81 +368,88 @@ html.lenis body {
     padding: 0 !important;
   }
 
-  /* Force plain sans everywhere, black ink */
-  #resume-content,
-  #resume-content * {
+  #resume,
+  #resume * {
     font-family: 'Inter', Arial, sans-serif !important;
-    color: #111111 !important;
+    color: #111 !important;
     letter-spacing: normal !important;
+    text-transform: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    background: transparent !important;
+    border-color: #cfcfcf !important;
   }
-  #resume-content .text-muted-foreground {
-    color: #555555 !important;
+  #resume {
+    max-width: none !important;
+    padding: 0 !important;
   }
-
-  /* Two-column compact layout */
-  #resume-content > .grid {
+  #resume .cv-muted {
+    color: #555 !important;
+  }
+  #resume .cv-grid {
     display: grid !important;
-    grid-template-columns: 1.75fr 1fr !important;
-    gap: 22px !important;
+    grid-template-columns: 1.8fr 1fr !important;
+    gap: 20pt !important;
     align-items: start !important;
   }
-
-  /* Compact typography */
-  #resume-content h1 {
+  #resume h1 {
     font-size: 21pt !important;
     font-weight: 700 !important;
-    margin: 0 0 2pt !important;
     line-height: 1.1 !important;
+    margin: 0 0 3pt !important;
   }
-  #resume-content h2 {
-    font-size: 11pt !important;
+  #resume h2 {
+    font-size: 9pt !important;
     font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
     margin: 0 0 6pt !important;
-    text-transform: uppercase;
-    letter-spacing: 0.05em !important;
+    padding-bottom: 3pt !important;
+    border-bottom: 0.5pt solid #bbb !important;
   }
-  #resume-content h3 {
+  #resume h3 {
     font-size: 9.5pt !important;
     font-weight: 600 !important;
+    margin: 0 !important;
   }
-  #resume-content p,
-  #resume-content li,
-  #resume-content span,
-  #resume-content div {
-    font-size: 8.5pt !important;
-    line-height: 1.32 !important;
+  #resume p,
+  #resume li,
+  #resume span,
+  #resume a,
+  #resume div {
+    font-size: 8.6pt !important;
+    line-height: 1.36 !important;
   }
-
-  /* Tighten vertical rhythm */
-  #resume-content .text-center.mb-12 { margin-bottom: 12pt !important; }
-  #resume-content .space-y-12 > * + * { margin-top: 11pt !important; }
-  #resume-content .space-y-8 > * + * { margin-top: 9pt !important; }
-  #resume-content .space-y-4 > * + * { margin-top: 4pt !important; }
-  #resume-content .space-y-3 > * + * { margin-top: 3pt !important; }
-  #resume-content .mb-6 { margin-bottom: 6pt !important; }
-  #resume-content .mb-4 { margin-bottom: 4pt !important; }
-  #resume-content .mb-3 { margin-bottom: 3pt !important; }
-  #resume-content .mb-2 { margin-bottom: 2pt !important; }
-  #resume-content .pl-6 { padding-left: 12pt !important; }
-  #resume-content .gap-6 { gap: 8pt !important; }
-
-  /* Neutral accents in print */
-  #resume-content .bg-primary {
-    background: #111111 !important;
+  #resume .cv-head {
+    margin-bottom: 12pt !important;
+    padding: 0 !important;
   }
-  #resume-content [data-slot="badge"],
-  #resume-content .border {
-    border-color: #cccccc !important;
-    padding: 1pt 5pt !important;
-    background: transparent !important;
+  #resume .cv-section {
+    margin: 0 0 12pt !important;
+    padding: 0 !important;
   }
-
-  /* Avoid awkward breaks */
-  #resume-content section,
-  #resume-content .border-l-2 {
+  #resume .cv-entry {
+    margin: 0 0 8pt !important;
+    padding: 0 !important;
     page-break-inside: avoid;
   }
-  #resume-content h2 {
-    page-break-after: avoid;
+  #resume .cv-chip {
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  #resume .cv-chip::after {
+    content: ' · ';
+  }
+  #resume .cv-chip:last-child::after {
+    content: '';
+  }
+  #resume ul {
+    margin: 2pt 0 0 !important;
+    padding-left: 10pt !important;
+    list-style: disc !important;
+  }
+  #resume li {
+    margin: 0 !important;
   }
 }

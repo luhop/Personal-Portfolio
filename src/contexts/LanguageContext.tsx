@@ -1,38 +1,52 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { translations, TranslationKey } from '../data/translations';
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 
-type Language = 'en' | 'de';
+export type Language = 'de' | 'en';
+
+/** Ein zweisprachiger Text. Deutsch ist die führende Sprache. */
+export interface L {
+  de: string;
+  en: string;
+}
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (key: TranslationKey) => string;
+  /** Wählt die aktive Sprache aus einem zweisprachigen Text */
+  tr: (text: L) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+function initialLanguage(): Language {
+  try {
+    const saved = localStorage.getItem('language');
+    if (saved === 'de' || saved === 'en') return saved;
+  } catch {
+    /* localStorage nicht verfügbar */
+  }
+  return 'de';
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguageState] = useState<Language>(initialLanguage);
 
   useEffect(() => {
-    // Check if there's a saved language preference
-    const savedLanguage = localStorage.getItem('language') as Language | null;
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
+    document.documentElement.lang = language;
+  }, [language]);
+
+  const setLanguage = useCallback((lang: Language) => {
+    setLanguageState(lang);
+    try {
+      localStorage.setItem('language', lang);
+    } catch {
+      /* ignorieren */
     }
   }, []);
 
-  const handleSetLanguage = (lang: Language) => {
-    setLanguage(lang);
-    localStorage.setItem('language', lang);
-  };
-
-  const t = (key: TranslationKey): string => {
-    return translations[language][key] || key;
-  };
+  const tr = useCallback((text: L) => text[language], [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, tr }}>
       {children}
     </LanguageContext.Provider>
   );

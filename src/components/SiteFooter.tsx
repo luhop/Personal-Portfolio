@@ -1,64 +1,63 @@
+import { useState } from 'react';
+import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { closing, contact } from '../data/site';
+import { DotTopo } from './fx/DotTopo';
 import { Magnetic } from './fx/Magnetic';
-import { ArrowUpRight } from 'lucide-react';
+import { FadeIn } from './fx/FadeIn';
 
-interface SiteFooterProps {
-  onNavigate: (page: string) => void;
-}
+/** Abschluss: die blaue Fläche aus dem Hero kehrt zurück und schließt die Klammer. */
+export function SiteFooter() {
+  const { tr } = useLanguage();
+  const [copied, setCopied] = useState(false);
 
-export function SiteFooter({ onNavigate }: SiteFooterProps) {
-  const { t } = useLanguage();
-  const year = new Date().getFullYear();
-
-  const marqueeText = `${t('about.cta.title')} — `;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* Zwischenablage nicht erlaubt */
+    }
+  };
 
   return (
-    <footer data-site-footer className="relative border-t border-border/40 overflow-hidden pb-20 md:pb-0">
-      {/* Marquee */}
-      <div className="py-10 lg:py-16 overflow-hidden whitespace-nowrap select-none">
-        <div className="animate-marquee inline-block">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <span
-              key={i}
-              className="font-display text-5xl lg:text-7xl xl:text-8xl text-foreground/90 mx-4"
-            >
-              {marqueeText}
-              <span className="italic text-primary">{marqueeText}</span>
-            </span>
-          ))}
+    <footer id="contact" className="wrap scroll-mt-20 pb-6" data-print-hide>
+      <div className="relative isolate overflow-hidden rounded-[1.25rem] bg-panel text-panel-ink md:rounded-[1.75rem]">
+        <div className="absolute inset-0 -z-10 opacity-70">
+          <DotTopo spacing={13} />
         </div>
-      </div>
+        <div className="flex min-h-[78svh] flex-col justify-between gap-16 p-6 sm:p-9 lg:p-14">
+          <FadeIn>
+            <p className="label mb-6 opacity-80">{tr(closing.label)}</p>
+            <h2 className="font-display max-w-[56rem] text-[clamp(2.4rem,6.4vw,5.75rem)] leading-[0.98] text-balance">
+              {tr(closing.title)}
+            </h2>
+            <p className="mt-8 max-w-[32rem] text-[1.05rem] leading-relaxed text-white/88">{tr(closing.text)}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Magnetic strength={0.25}>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="group inline-flex h-14 items-center gap-2 rounded-full bg-white px-7 text-[1.02rem] font-medium text-[oklch(0.3_0.22_266)]"
+                >
+                  {contact.email}
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </Magnetic>
+              <button
+                onClick={copy}
+                className="inline-flex h-14 items-center gap-2 rounded-full border border-white/45 px-5 text-[0.95rem] transition-colors hover:bg-white/12"
+                aria-live="polite"
+              >
+                {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+                {copied ? tr(closing.copied) : 'Copy'}
+              </button>
+            </div>
+          </FadeIn>
 
-      {/* CTA */}
-      <div className="max-w-6xl mx-auto px-6 pb-16 flex flex-col items-center gap-8">
-        <p className="text-muted-foreground text-center max-w-md text-base">
-          {t('about.cta.description')}
-        </p>
-        <Magnetic>
-          <a
-            href="mailto:lukas@hoppenberg.de"
-            className="group inline-flex items-center gap-2 bg-primary text-primary-foreground rounded-full px-8 py-4 text-base font-medium transition-transform duration-300"
-          >
-            lukas@hoppenberg.de
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </Magnetic>
-      </div>
-
-      {/* Bottom bar */}
-      <div className="border-t border-border/40">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <span>© {year} Lukas Hoppenberg</span>
-          <div className="flex items-center gap-6">
-            <button onClick={() => onNavigate('home')} className="hover:text-foreground transition-colors">
-              {t('nav.home')}
-            </button>
-            <button onClick={() => onNavigate('resume')} className="hover:text-foreground transition-colors">
-              {t('nav.resume')}
-            </button>
-            <button onClick={() => onNavigate('about')} className="hover:text-foreground transition-colors">
-              {t('nav.about')}
-            </button>
+          <div className="label flex flex-col gap-3 border-t border-white/25 pt-6 opacity-80 sm:flex-row sm:items-center sm:justify-between">
+            <span>© {new Date().getFullYear()} Lukas Hoppenberg · {tr(contact.location)}</span>
+            <span>{tr(closing.rights)}</span>
           </div>
         </div>
       </div>

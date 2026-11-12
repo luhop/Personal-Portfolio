@@ -10,51 +10,45 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+function readTheme(): Theme {
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light' || saved === 'system') return saved;
+  } catch {
+    /* localStorage nicht verfügbar */
+  }
+  return 'system';
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('system');
-  const [actualTheme, setActualTheme] = useState<'dark' | 'light'>('light');
+  // Sofort aus localStorage lesen: das Inline-Skript in index.html hat die
+  // Klasse schon gesetzt, ein Zwischenzustand würde sie kurz umschalten.
+  const [theme, setTheme] = useState<Theme>(readTheme);
+  const [actualTheme, setActualTheme] = useState<'dark' | 'light'>(() =>
+    theme === 'system' ? (systemDark() ? 'dark' : 'light') : theme,
+  );
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme;
-    if (savedTheme) {
-      setTheme(savedTheme);
-    }
-  }, []);
-
-  useEffect(() => {
-    const updateTheme = () => {
-      let newActualTheme: 'dark' | 'light';
-      
-      if (theme === 'system') {
-        newActualTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      } else {
-        newActualTheme = theme;
-      }
-      
-      setActualTheme(newActualTheme);
-      
-      if (newActualTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+    const update = () => {
+      const next = theme === 'system' ? (systemDark() ? 'dark' : 'light') : theme;
+      setActualTheme(next);
+      document.documentElement.classList.toggle('dark', next === 'dark');
     };
-
-    updateTheme();
-    localStorage.setItem('theme', theme);
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    if (theme === 'system') {
-      mediaQuery.addEventListener('change', updateTheme);
-      return () => mediaQuery.removeEventListener('change', updateTheme);
+    update();
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      /* ignorieren */
     }
+    if (theme !== 'system') return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, [theme]);
 
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme, actualTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, setTheme, actualTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

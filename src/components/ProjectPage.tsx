@@ -1,175 +1,159 @@
-import { ArrowLeft, AlertCircle, Lightbulb, Wrench, User } from 'lucide-react';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { ProjectTimeline } from './ProjectTimeline';
-import { ProjectMetrics } from './ProjectMetrics';
-import { BeforeAfter } from './BeforeAfter';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Project } from '../data/projectsData';
+import { projects, type Project } from '../data/projects';
+import { nav, projectPage } from '../data/site';
+import { ProjectVisual } from './visuals/ProjectVisual';
 import { SplitWords } from './fx/SplitWords';
 import { FadeIn } from './fx/FadeIn';
 
 interface ProjectPageProps {
   project: Project;
   onBack: () => void;
+  onProjectSelect: (id: string) => void;
 }
 
-export function ProjectPage({ project, onBack }: ProjectPageProps) {
-  const { language, t } = useLanguage();
+export function ProjectPage({ project, onBack, onProjectSelect }: ProjectPageProps) {
+  const { tr, language } = useLanguage();
+  const index = projects.findIndex((p) => p.id === project.id);
+  const next = projects[(index + 1) % projects.length];
+  const isMockup = project.group === 'current';
 
   return (
-    <main className="pt-20 min-h-screen">
-
-      {/* ── Hero ── */}
-      <section className="px-6 py-12 lg:py-20">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn trigger="mount" y={10}>
-            <Button
-              variant="ghost"
-              onClick={onBack}
-              className="mb-10 p-0 h-auto hover:bg-transparent text-muted-foreground hover:text-foreground"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              {t('project.backToHome')}
-            </Button>
-          </FadeIn>
-
-          <SplitWords
-            as="h1"
-            className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[1.02] tracking-tight mb-8"
-            delay={0.15}
-            stagger={0.07}
+    <main className="pt-24 md:pt-28">
+      {/* Kopf */}
+      <section className="wrap">
+        <FadeIn trigger="mount" y={8}>
+          <button
+            onClick={onBack}
+            className="label inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
           >
-            {project.title[language]}
-          </SplitWords>
+            <ArrowLeft className="size-3.5" />
+            {tr(nav.back)}
+          </button>
+        </FadeIn>
 
-          <FadeIn trigger="mount" delay={0.5} y={24}>
-            <p className="text-lg lg:text-xl text-muted-foreground max-w-3xl leading-relaxed">
-              {project.description[language]}
-            </p>
-          </FadeIn>
+        <div className="mt-10 grid gap-8 md:mt-14 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <FadeIn trigger="mount" delay={0.1} y={10}>
+              <p className="label mb-5 text-primary">
+                {project.company} · {tr(project.type)} · {project.period}
+              </p>
+            </FadeIn>
+            <SplitWords
+              key={`${project.id}-${language}`}
+              as="h1"
+              className="font-display text-[clamp(2.6rem,7vw,6rem)] leading-[0.98] text-balance"
+              delay={0.15}
+              stagger={0.06}
+            >
+              {tr(project.title)}
+            </SplitWords>
+          </div>
         </div>
+        <FadeIn trigger="mount" delay={0.4} y={16}>
+          <p className="mt-8 max-w-[44rem] text-[1.15rem] leading-relaxed text-muted-foreground md:text-[1.3rem]">
+            {tr(project.tagline)}
+          </p>
+        </FadeIn>
       </section>
 
-      {/* ── Problem → Solution ── */}
-      <section className="px-6 pb-4">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn y={50}>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-2xl overflow-hidden border border-border/60">
-              {/* Problem */}
-              <div className="p-8 lg:p-12 space-y-5 bg-muted/40">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-destructive/10 flex items-center justify-center flex-shrink-0">
-                    <AlertCircle className="w-4 h-4 text-destructive" />
-                  </div>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    {t('project.problem')}
-                  </h2>
-                </div>
-                <p className="font-display text-xl lg:text-2xl leading-snug text-foreground">
-                  {project.problem[language]}
-                </p>
-              </div>
-
-              {/* Solution */}
-              <div className="p-8 lg:p-12 space-y-5 bg-primary/5 border-t border-border/60 lg:border-t-0 lg:border-l">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Lightbulb className="w-4 h-4 text-primary" />
-                  </div>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    {t('project.solution')}
-                  </h2>
-                </div>
-                <p className="font-display text-xl lg:text-2xl leading-snug text-foreground">
-                  {project.solution[language]}
-                </p>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
+      {/* Titelbild */}
+      <section className="wrap mt-12 md:mt-16">
+        <FadeIn trigger="mount" delay={0.5} y={30}>
+          <div className="overflow-hidden rounded-[1.25rem] border border-border md:rounded-[1.75rem]">
+            <ProjectVisual visual={project.visual} />
+          </div>
+          {isMockup && <p className="label mt-3 text-muted-foreground">{tr(projectPage.sample)}</p>}
+        </FadeIn>
       </section>
 
-      {/* ── My Role + Tools ── */}
-      <section className="px-6 py-10">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn y={30}>
-            <div className="flex flex-col sm:flex-row gap-6 sm:gap-12">
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                  <User className="w-3.5 h-3.5" />
-                  {t('project.myRole')}
+      {/* Fakten */}
+      {project.facts.length > 0 && (
+        <section className="wrap mt-16 md:mt-24">
+          <dl className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+            {project.facts.map((f, i) => (
+              <FadeIn key={i} delay={i * 0.06} y={20} className="bg-background">
+                <div className="p-6 md:p-8">
+                  <dt className="sr-only">{tr(f.label)}</dt>
+                  <dd className="font-display text-[clamp(3rem,6vw,4.5rem)] leading-none text-primary">{f.value}</dd>
+                  <dd className="mt-3 text-muted-foreground">{tr(f.label)}</dd>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {project.myRole.map((role) => (
-                    <Badge key={role} variant="secondary" className="rounded-full px-3 py-1 text-sm font-normal">
-                      {role}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              <div className="hidden sm:block w-px bg-border/60 self-stretch" />
-
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                  <Wrench className="w-3.5 h-3.5" />
-                  {t('project.tools')}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {project.tools.map((tool) => (
-                    <Badge key={tool} variant="outline" className="rounded-full px-3 py-1 text-sm font-normal">
-                      {tool}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* ── Before / After (optional) ── */}
-      {project.beforeImageUrl && project.afterImageUrl && (
-        <BeforeAfter
-          beforeImageUrl={project.beforeImageUrl}
-          afterImageUrl={project.afterImageUrl}
-        />
+              </FadeIn>
+            ))}
+          </dl>
+        </section>
       )}
 
-      {/* ── Metrics ── */}
-      <ProjectMetrics
-        metrics={project.metrics.map(m => ({
-          label: m.label[language],
-          value: m.value,
-          description: m.description[language]
-        }))}
-      />
+      {/* Ausgangslage / Lösung */}
+      <section className="wrap mt-20 grid gap-14 md:mt-32 lg:grid-cols-2 lg:gap-20">
+        <FadeIn>
+          <h2 className="label mb-5 text-muted-foreground">{tr(projectPage.problem)}</h2>
+          <p className="font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-[1.25]">{tr(project.problem)}</p>
+        </FadeIn>
+        <FadeIn delay={0.08}>
+          <h2 className="label mb-5 text-primary">{tr(projectPage.solution)}</h2>
+          <p className="font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-[1.25]">{tr(project.solution)}</p>
+        </FadeIn>
+      </section>
 
-      {/* ── Timeline ── */}
-      <section className="py-12 pb-24">
-        <div className="max-w-6xl mx-auto px-6 mb-12">
-          <FadeIn>
-            <h2 className="font-display text-3xl lg:text-5xl text-center mb-4">
-              {t('project.projectTimeline')}
-            </h2>
-            <p className="text-muted-foreground text-center max-w-2xl mx-auto">
-              {t('project.journeyDescription')}
-            </p>
-          </FadeIn>
-        </div>
+      {/* Was gebaut wurde + Rolle */}
+      <section className="wrap mt-20 grid gap-14 border-t border-border pt-14 md:mt-32 md:pt-20 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+        <FadeIn>
+          <h2 className="label mb-6 text-muted-foreground">{tr(projectPage.built)}</h2>
+          <ol className="border-t border-border">
+            {project.built.map((b, i) => (
+              <li key={i} className="flex gap-5 border-b border-border py-5">
+                <span className="label pt-1 text-primary">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[1.05rem] leading-relaxed">{tr(b)}</span>
+              </li>
+            ))}
+          </ol>
+        </FadeIn>
 
-        <ProjectTimeline
-          steps={project.timeline.map(step => ({
-            id: step.id,
-            title: step.title[language],
-            description: step.description[language],
-            challenge: step.challenge[language],
-            imageUrl: step.imageUrl,
-            imageAlt: step.imageAlt[language],
-            date: step.date[language]
-          }))}
-        />
+        <FadeIn delay={0.08} className="space-y-10">
+          <div>
+            <h2 className="label mb-4 text-muted-foreground">{tr(projectPage.role)}</h2>
+            <ul className="flex flex-wrap gap-2">
+              {project.role.map((r) => (
+                <li key={r.en} className="rounded-full bg-primary/10 px-3.5 py-1.5 text-[0.9rem] text-primary">
+                  {tr(r)}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {project.stack.length > 0 && (
+            <div>
+              <h2 className="label mb-4 text-muted-foreground">{tr(projectPage.stack)}</h2>
+              <ul className="flex flex-wrap gap-2">
+                {project.stack.map((s) => (
+                  <li key={s} className="rounded-full border border-border px-3.5 py-1.5 font-mono text-[0.82rem]">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </FadeIn>
+      </section>
+
+      {/* Nächstes Projekt */}
+      <section className="wrap mt-24 mb-6 md:mt-36">
+        <button
+          onClick={() => onProjectSelect(next.id)}
+          data-cursor="view"
+          className="group grid w-full gap-6 rounded-[1.25rem] border border-border p-6 text-left transition-colors hover:border-primary md:grid-cols-[1fr_22rem] md:items-center md:rounded-[1.75rem] md:p-10"
+        >
+          <span>
+            <span className="label text-muted-foreground">{tr(projectPage.next)}</span>
+            <span className="font-display mt-3 flex items-center gap-4 text-[clamp(2rem,4.6vw,3.75rem)] leading-none transition-colors group-hover:text-primary">
+              {tr(next.title)}
+              <ArrowRight className="size-[0.6em] shrink-0 transition-transform duration-300 group-hover:translate-x-2" />
+            </span>
+          </span>
+          <span className="block overflow-hidden rounded-xl border border-border">
+            <ProjectVisual visual={next.visual} />
+          </span>
+        </button>
       </section>
     </main>
   );
