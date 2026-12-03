@@ -63,7 +63,8 @@ export function SplitWords({
   const words = children.split(' ');
 
   return (
-    <Tag ref={ref} className={className} aria-label={children}>
+    <Tag ref={ref} className={className}>
+      <span className="sr-only">{children}</span>
       {words.map((word, i) => (
         <span key={i} aria-hidden="true">
           <span className={`reveal-word ${accentWords.includes(i) ? 'text-primary' : ''}`}>

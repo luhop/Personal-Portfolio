@@ -9,11 +9,13 @@ interface FadeInProps {
   className?: string;
   delay?: number;
   y?: number;
+  /** Animation duration in seconds */
+  duration?: number;
   /** 'mount' animates immediately, 'scroll' animates when scrolled into view */
   trigger?: 'mount' | 'scroll';
 }
 
-export function FadeIn({ children, className, delay = 0, y = 40, trigger = 'scroll' }: FadeInProps) {
+export function FadeIn({ children, className, delay = 0, y = 40, duration = 1, trigger = 'scroll' }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export function FadeIn({ children, className, delay = 0, y = 40, trigger = 'scro
     const animation = gsap.to(el, {
       opacity: 1,
       y: 0,
-      duration: 1,
+      duration,
       delay,
       ease: 'power3.out',
       ...(trigger === 'scroll'
@@ -46,7 +48,7 @@ export function FadeIn({ children, className, delay = 0, y = 40, trigger = 'scro
       animation.scrollTrigger?.kill();
       animation.kill();
     };
-  }, [delay, y, trigger]);
+  }, [delay, y, duration, trigger]);
 
   return (
     <div ref={ref} className={className}>

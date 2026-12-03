@@ -29,7 +29,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     gsap.fromTo(
       headerRef.current,
       { y: -80, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, delay: 0.2, ease: 'power3.out' }
+      { y: 0, opacity: 1, duration: 0.8, delay: 0, ease: 'power3.out' }
     );
   }, []);
 
@@ -60,7 +60,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
         <button
           onClick={() => onNavigate('home')}
           className="flex items-center gap-3 group"
-          aria-label="Home"
+          aria-label={`${t('header.greeting')} – ${language === 'de' ? 'Zur Startseite' : 'Go to home'}`}
         >
           <div className="w-10 h-10 rounded-full overflow-hidden ring-1 ring-border">
             <img
@@ -97,7 +97,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
         <div className="hidden md:flex justify-end gap-1">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+              <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label={language === 'de' ? 'Sprache wechseln' : 'Change language'}>
                 <Languages className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -115,7 +115,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+              <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label={language === 'de' ? 'Farbschema wechseln' : 'Change color theme'}>
                 {getThemeIcon()}
               </Button>
             </DropdownMenuTrigger>

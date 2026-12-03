@@ -166,6 +166,8 @@ export function ProjectTimeline({ steps }: ProjectTimelineProps) {
                       <ImageWithFallback
                         src={step.imageUrl}
                         alt={step.imageAlt}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </div>
