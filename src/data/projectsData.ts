@@ -1,5 +1,5 @@
 import Thumbnail from '../imports/Thumbnail';
-import imgJobwareMainDesign from "figma:asset/14bd1f241b4c8b23d02c01b8beaa1f5425b38385.png";
+import imgJobwareMainDesign from "../assets/jobware-main-design.webp";
 
 export interface Project {
   id: string;

@@ -30,7 +30,7 @@ export function Footer() {
         {/* Language toggle */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-10 w-10 p-0">
+            <Button variant="ghost" size="sm" className="h-10 w-10 p-0" aria-label={language === 'de' ? 'Sprache wechseln' : 'Change language'}>
               <Languages className="h-5 w-5" />
             </Button>
           </DropdownMenuTrigger>
@@ -49,7 +49,7 @@ export function Footer() {
         {/* Theme toggle */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-10 w-10 p-0">
+            <Button variant="ghost" size="sm" className="h-10 w-10 p-0" aria-label={language === 'de' ? 'Farbschema wechseln' : 'Change color theme'}>
               {getThemeIcon()}
             </Button>
           </DropdownMenuTrigger>

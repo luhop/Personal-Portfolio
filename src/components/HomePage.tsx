@@ -74,7 +74,7 @@ export function HomePage({ onProjectSelect }: HomePageProps) {
         <TopoLines />
 
         <div className="max-w-7xl mx-auto w-full relative z-10">
-          <FadeIn trigger="mount" delay={0.4} y={20}>
+          <FadeIn trigger="mount" delay={0.1} y={20} duration={0.7}>
             <p className="text-sm uppercase tracking-[0.25em] text-muted-foreground mb-6">
               Product Designer · Builder · Owner
             </p>
@@ -84,8 +84,9 @@ export function HomePage({ onProjectSelect }: HomePageProps) {
             <SplitWords
               as="span"
               className="block text-[15vw] sm:text-[12vw] lg:text-[9vw]"
-              delay={0.6}
-              stagger={0.12}
+              delay={0.15}
+              stagger={0.08}
+              duration={0.8}
             >
               Lukas Hoppenberg
             </SplitWords>
@@ -94,22 +95,23 @@ export function HomePage({ onProjectSelect }: HomePageProps) {
           <SplitWords
             as="p"
             className="font-display text-2xl sm:text-3xl lg:text-5xl text-foreground/90 tracking-tight mb-8"
-            delay={1.1}
-            stagger={0.1}
+            delay={0.35}
+            stagger={0.05}
+            duration={0.7}
             accentWords={[1]}
           >
             {t('hero.title')}
           </SplitWords>
 
-          <FadeIn trigger="mount" delay={1.6} y={20}>
-            <p className="text-base lg:text-lg text-muted-foreground max-w-xl leading-relaxed">
-              {t('hero.description')}
-            </p>
-          </FadeIn>
+          {/* Bewusst ohne FadeIn: Dieser Absatz ist auf Mobile das LCP-Element.
+              Eine Einblend-Animation wuerde den LCP-Zeitpunkt kuenstlich nach hinten schieben. */}
+          <p className="text-base lg:text-lg text-muted-foreground max-w-xl leading-relaxed">
+            {t('hero.description')}
+          </p>
         </div>
 
         {/* Scroll hint */}
-        <FadeIn trigger="mount" delay={2.2} y={0} className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10">
+        <FadeIn trigger="mount" delay={1.0} y={0} duration={0.7} className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10">
           <div className="flex flex-col items-center gap-2 text-muted-foreground">
             <span className="text-xs uppercase tracking-[0.2em]">Scroll</span>
             <ArrowDown className="w-4 h-4 animate-bounce" />
@@ -157,6 +159,8 @@ export function HomePage({ onProjectSelect }: HomePageProps) {
                       <ImageWithFallback
                         src={project.imageUrl}
                         alt={project.imageAlt[language]}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     ) : (

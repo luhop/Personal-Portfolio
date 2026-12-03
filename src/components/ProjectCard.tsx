@@ -30,6 +30,8 @@ export function ProjectCard({
           <ImageWithFallback
             src={imageUrl}
             alt={imageAlt}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain"
           />
         ) : (
