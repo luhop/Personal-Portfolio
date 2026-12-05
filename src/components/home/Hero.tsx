@@ -111,7 +111,7 @@ export function Hero({ onNavigate }: { onNavigate: (target: NavTarget) => void }
         </div>
 
         {/* Vordergrund: kleine Werkzeug-Karten */}
-        <div data-plane="front" className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+        <div data-plane="front" className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
           <div
             data-hero-card
             className="absolute top-[19%] right-[5%] w-[17.5rem] rotate-[2.5deg] rounded-2xl bg-white p-4 text-[oklch(0.19_0.012_270)] shadow-[0_30px_60px_-20px_rgba(8,8,60,0.55)] xl:right-[7%]"
@@ -133,7 +133,7 @@ export function Hero({ onNavigate }: { onNavigate: (target: NavTarget) => void }
 
           <div
             data-hero-card
-            className="absolute top-[47%] right-[20%] flex w-[15.5rem] -rotate-[3deg] items-center gap-3 rounded-2xl bg-[oklch(0.17_0.02_270)] p-4 text-white shadow-[0_30px_60px_-20px_rgba(8,8,60,0.6)] xl:right-[24%]"
+            className="absolute top-[47%] right-[15%] flex w-[15.5rem] -rotate-[3deg] items-center gap-3 rounded-2xl bg-[oklch(0.17_0.02_270)] p-4 text-white shadow-[0_30px_60px_-20px_rgba(8,8,60,0.6)] 2xl:right-[22%]"
           >
             <span className="grid size-10 place-items-center rounded-xl bg-white/10">
               <FileSpreadsheet className="size-5" />

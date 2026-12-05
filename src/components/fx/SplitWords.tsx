@@ -63,7 +63,10 @@ export function SplitWords({
   const words = children.split(' ');
 
   return (
-    <Tag ref={ref} className={className} aria-label={children}>
+    // Echter Text für Screenreader statt aria-label: aria-label auf h1/p
+    // wird nicht zuverlässig vorgelesen (Lighthouse-Hinweis)
+    <Tag ref={ref} className={className}>
+      <span className="sr-only">{children}</span>
       {words.map((word, i) => (
         <span key={i} aria-hidden="true">
           <span className={`reveal-word ${accentWords.includes(i) ? 'text-primary' : ''}`}>
