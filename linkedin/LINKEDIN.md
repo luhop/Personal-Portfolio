@@ -4,24 +4,26 @@ Alles aus dem Berufsprofil (Stand November 2026) abgeleitet. Keine Kundennamen, 
 
 ## Titelbilder (1584 × 396)
 
-| Datei | Look |
-|---|---|
-| `banner-01-blau.png` | Electric Blue mit Höhenlinien-Relief, Claim weiß. Passt am besten zur Website. |
-| `banner-02-dunkel.png` | Dunkles Navy mit leuchtenden Punkt-Konturen. Ruhig, technisch. |
-| `banner-03-papier.png` | Off-White mit Bleistift-Konturen, eine blaue Fläche. Editorial. |
+| Datei | Zeile oben | Spruch |
+|---|---|---|
+| `banner-01-blau.png` | Design · Agentic Coding · Projektleitung | Halb Designer, halb Entwickler. Ganz pragmatisch. |
+| `banner-02-dunkel.png` | Agentic Coding · Design · Finanzen | Ich baue mit Agenten, was gestern Handarbeit war. |
+| `banner-03-papier.png` | Design · Finanzen · Projektleitung | Erst verstehen. Dann besser machen. |
+
+Texte ändern: in `source/render-banners.mjs` anpassen und neu rendern (Anleitung oben in der Datei).
 
 LinkedIn legt das Profilfoto unten links über das Banner. Text und wichtige Elemente sitzen deshalb rechts der Mitte bzw. oben, die linke untere Ecke bleibt frei. Am Handy schneidet LinkedIn links und rechts etwas ab; der Claim steht so, dass er auch dann lesbar bleibt.
 
 ## Slogan (Headline, max. 220 Zeichen)
 
 **Variante A (empfohlen)**
-> Sales Operations & Internal Tooling bei Rehasense · Ich übersetze manuelle Abläufe in Werkzeuge, die Teams wirklich benutzen · Automatisierung, KI, Web-Apps
+> Halb Designer, halb Entwickler · Design, Agentic Coding, Finanzen & Projektleitung bei Rehasense · Ich mache aus Abläufen Werkzeuge, die Spaß machen
 
 **Variante B (kürzer)**
-> Ich baue die Werkzeuge, die Teams wirklich benutzen · Sales Operations & Internal Tooling @ Rehasense
+> Designer, der baut · Agentic Coding, Finanzen & Projektleitung @ Rehasense
 
 **Variante C (englisch)**
-> Sales Operations & Internal Tooling at Rehasense · Turning manual workflows into tools teams actually use · Automation, AI, web apps
+> Half designer, half developer · Design, agentic coding, finance & project lead at Rehasense
 
 ## Info-Text („Info" / „About")
 

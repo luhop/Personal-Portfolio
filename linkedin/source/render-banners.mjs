@@ -27,17 +27,17 @@ const banners = [
     bg: 'bg-blau.png',
     pos: 'right 30%',
     body: `<div style="position:absolute;left:430px;top:96px;color:#fff;width:820px">
-      <p class="label" style="opacity:.82;margin-bottom:22px">Sales Operations · Internal Tooling · KI</p>
-      <h1 style="font-size:54px;line-height:1.02;letter-spacing:-.03em;font-weight:500">Ich baue die Werkzeuge,<br>die Teams wirklich benutzen.</h1>
+      <p class="label" style="opacity:.82;margin-bottom:22px">Design · Agentic Coding · Projektleitung</p>
+      <h1 style="font-size:54px;line-height:1.02;letter-spacing:-.03em;font-weight:500">Halb Designer, halb Entwickler.<br>Ganz pragmatisch.</h1>
     </div>`,
   },
   {
     file: 'banner-02-dunkel.png',
     bg: 'bg-dunkel.png',
     pos: 'right 40%',
-    body: `<div style="position:absolute;left:430px;top:82px;color:#EEF0FF;width:640px">
-      <p class="label" style="color:#7C8BFF;margin-bottom:22px">Automatisierung · Web-Apps · Claude &amp; MCP</p>
-      <h1 style="font-size:54px;line-height:1.02;letter-spacing:-.03em;font-weight:500">Aus der Liste<br>wird ein Werkzeug.</h1>
+    body: `<div style="position:absolute;left:430px;top:82px;color:#EEF0FF;width:760px">
+      <p class="label" style="color:#7C8BFF;margin-bottom:22px">Agentic Coding · Design · Finanzen</p>
+      <h1 style="font-size:54px;line-height:1.02;letter-spacing:-.03em;font-weight:500">Ich baue mit Agenten,<br>was gestern Handarbeit war.</h1>
     </div>`,
   },
   {
@@ -45,8 +45,8 @@ const banners = [
     bg: 'bg-papier.png',
     pos: 'right 45%',
     body: `<div style="position:absolute;left:430px;top:82px;color:#1C1D2B;width:600px;text-shadow:0 0 12px #F6F5F0,0 0 4px #F6F5F0">
-      <p class="label" style="color:#2B2EFF;margin-bottom:22px">Lukas Hoppenberg · Rehasense</p>
-      <h1 style="font-size:54px;line-height:1.02;letter-spacing:-.03em;font-weight:500">Manuelle Abläufe rein.<br>Werkzeuge raus.</h1>
+      <p class="label" style="color:#2B2EFF;margin-bottom:22px">Design · Finanzen · Projektleitung</p>
+      <h1 style="font-size:54px;line-height:1.02;letter-spacing:-.03em;font-weight:500">Erst verstehen.<br>Dann besser machen.</h1>
     </div>`,
   },
 ];
